@@ -1,5 +1,4 @@
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -157,14 +156,12 @@ public class L2024130115_10_Test {
     }
 
     /**
-     * 测试目的：验证输出格式中分子与分母之间使用 '/' 分隔，而不是空格（对应修复 4）。
-     * 测试用例：expression = "2/3"，期望输出中包含 '/' 且不包含空格。
+     * 测试目的：验证返回值与最简分数字符串完全一致，同时检查分子、分母和分隔符。
+     * 测试用例：expression = "2/3"，期望输出 "2/3"。
      */
     @Test
     public void testOutputFormat() {
-        String result = solution.fractionAddition("2/3");
-        assertTrue(result.contains("/"));
-        assertTrue(!result.contains(" "));
+        assertEquals("2/3", solution.fractionAddition("2/3"));
     }
 
     /**
